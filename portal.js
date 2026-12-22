@@ -33,6 +33,9 @@
     await tarefa({iniciar:true,token,programa:app});
     window.fetch = async (alvo,opts={}) => {
       const url = String(alvo);
+      if (url.split("?")[0]==="/api/email-estimativa") {
+        return externo(endpoint+url.slice(5),{method:opts.method||"GET",headers:{...VEOS_GATEWAY,"X-Veos-Crm-Session":token,"Content-Type":"application/json"},body:opts.body});
+      }
       if (url === "/api/acesso/sair") { await sair(); return Response.json({}); }
       if (!url.startsWith("/api/") && url!=="/esquema-crm.json") return externo(alvo,opts);
       try {
